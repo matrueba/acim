@@ -1,0 +1,388 @@
+{
+ "sitios": [
+  {
+   "id": "iglesia",
+   "nombre": "Iglesia de Santa Marina",
+   "tipo": "monumento",
+   "texto": "Iglesia parroquial del pueblo, del siglo XVI, junto a la plaza.",
+   "nodo": "Iglesia_Santa_Marina",
+   "marcador": [
+    0.32,
+    42.81,
+    9.72
+   ],
+   "vuelo": {
+    "camara": [
+     -24.67,
+     67.11,
+     53.21
+    ],
+    "objetivo": [
+     0.32,
+     30.67,
+     9.72
+    ]
+   },
+   "a_pie": {
+    "posicion": [
+     -24.0,
+     29.01,
+     46.0
+    ],
+    "giroY": -0.591
+   }
+  },
+  {
+   "id": "torre-reloj",
+   "nombre": "Torre del Reloj",
+   "tipo": "monumento",
+   "texto": "Torre de piedra con el reloj y la campana del pueblo.",
+   "nodo": "Torre_del_Reloj",
+   "marcador": [
+    -27.4,
+    45.65,
+    60.7
+   ],
+   "vuelo": {
+    "camara": [
+     -21.19,
+     58.8,
+     33.83
+    ],
+    "objetivo": [
+     -27.4,
+     35.66,
+     60.7
+    ]
+   },
+   "a_pie": {
+    "posicion": [
+     -24.0,
+     29.01,
+     46.0
+    ],
+    "giroY": 2.914
+   }
+  },
+  {
+   "id": "plaza",
+   "nombre": "Plaza de la iglesia",
+   "tipo": "espacio",
+   "texto": "Plaza con fuente y farola de cuatro brazos, a los pies de la iglesia.",
+   "nodo": null,
+   "marcador": [
+    -17.0,
+    34.18,
+    31.0
+   ],
+   "vuelo": {
+    "camara": [
+     -30.7,
+     56.4,
+     58.41
+    ],
+    "objetivo": [
+     -17.0,
+     30.68,
+     31.0
+    ]
+   },
+   "a_pie": {
+    "posicion": [
+     -24.0,
+     29.01,
+     46.0
+    ],
+    "giroY": -0.437
+   }
+  },
+  {
+   "id": "ayuntamiento",
+   "nombre": "Ayuntamiento",
+   "tipo": "servicio",
+   "texto": "Casa consistorial de Pedroso de Acim.",
+   "nodo": null,
+   "marcador": [
+    -26.7,
+    35.0,
+    -12.4
+   ],
+   "vuelo": {
+    "camara": [
+     -2.48,
+     50.12,
+     -15.82
+    ],
+    "objetivo": [
+     -26.7,
+     26.5,
+     -12.4
+    ]
+   },
+   "a_pie": {
+    "posicion": [
+     -20.7,
+     22.9,
+     -21.0
+    ],
+    "giroY": 2.971
+   }
+  },
+  {
+   "id": "calle-real",
+   "nombre": "Calle Real",
+   "tipo": "espacio",
+   "texto": "Una de las calles principales del casco.",
+   "nodo": null,
+   "marcador": [
+    -24.0,
+    26.22,
+    -56.0
+   ],
+   "vuelo": {
+    "camara": [
+     -24.0,
+     54.84,
+     -20.33
+    ],
+    "objetivo": [
+     -24.0,
+     22.72,
+     -56.0
+    ]
+   },
+   "a_pie": {
+    "posicion": [
+     -24.0,
+     21.29,
+     -40.0
+    ],
+    "giroY": -0.0
+   }
+  },
+  {
+   "id": "piscina",
+   "nombre": "Piscina municipal",
+   "tipo": "deporte",
+   "texto": "Piscina municipal de verano, con vaso grande y vaso infantil.",
+   "nodo": "Piscinas",
+   "marcador": [
+    120.55,
+    7.72,
+    -351.7
+   ],
+   "vuelo": {
+    "camara": [
+     141.17,
+     38.2,
+     -392.49
+    ],
+    "objetivo": [
+     120.55,
+     2.49,
+     -351.7
+    ]
+   },
+   "a_pie": {
+    "posicion": [
+     119.0,
+     4.06,
+     -322.0
+    ],
+    "giroY": -0.052
+   }
+  },
+  {
+   "id": "pistas",
+   "nombre": "Pistas deportivas",
+   "tipo": "deporte",
+   "texto": "Pista polideportiva y pista cubierta.",
+   "nodo": "Pista_polideportiva",
+   "marcador": [
+    168.98,
+    16.1,
+    -349.12
+   ],
+   "vuelo": {
+    "camara": [
+     216.35,
+     53.67,
+     -390.81
+    ],
+    "objetivo": [
+     168.98,
+     7.82,
+     -349.12
+    ]
+   },
+   "a_pie": {
+    "posicion": [
+     193.5,
+     5.16,
+     -348.0
+    ],
+    "giroY": 1.525
+   }
+  },
+  {
+   "id": "bar-piscina",
+   "nombre": "Bar de la piscina",
+   "tipo": "servicio",
+   "texto": "Bar junto al recinto de la piscina.",
+   "nodo": "Bar_piscina",
+   "marcador": [
+    121.34,
+    13.5,
+    -308.03
+   ],
+   "vuelo": {
+    "camara": [
+     133.77,
+     28.8,
+     -274.65
+    ],
+    "objetivo": [
+     121.34,
+     6.55,
+     -308.03
+    ]
+   },
+   "a_pie": {
+    "posicion": [
+     125.3,
+     6.79,
+     -286.4
+    ],
+    "giroY": 0.181
+   }
+  },
+  {
+   "id": "cementerio",
+   "nombre": "Cementerio municipal",
+   "tipo": "servicio",
+   "texto": "Cementerio municipal, con entrada en arco.",
+   "nodo": "Cementerio",
+   "marcador": [
+    348.4,
+    15.6,
+    -486.25
+   ],
+   "vuelo": {
+    "camara": [
+     350.81,
+     41.57,
+     -438.23
+    ],
+    "objetivo": [
+     348.4,
+     9.14,
+     -486.25
+    ]
+   },
+   "a_pie": {
+    "posicion": [
+     349.0,
+     7.93,
+     -453.0
+    ],
+    "giroY": 0.018
+   }
+  },
+  {
+   "id": "subida",
+   "nombre": "Subida a El Palancar",
+   "tipo": "camino",
+   "texto": "Camino que une el pueblo con el convento, entre encinas y olivos.",
+   "nodo": null,
+   "marcador": [
+    985.0,
+    83.62,
+    300.0
+   ],
+   "vuelo": {
+    "camara": [
+     1011.71,
+     132.45,
+     238.57
+    ],
+    "objetivo": [
+     985.0,
+     80.12,
+     300.0
+    ]
+   },
+   "a_pie": {
+    "posicion": [
+     1003.0,
+     68.51,
+     262.0
+    ],
+    "giroY": 2.699
+   }
+  },
+  {
+   "id": "restaurante",
+   "nombre": "Restaurante El Palancar",
+   "tipo": "servicio",
+   "texto": "Restaurante en la subida al convento.",
+   "nodo": "Restaurante_El_Palancar",
+   "marcador": [
+    914.63,
+    94.82,
+    228.66
+   ],
+   "vuelo": {
+    "camara": [
+     883.51,
+     114.13,
+     198.83
+    ],
+    "objetivo": [
+     914.63,
+     85.05,
+     228.66
+    ]
+   },
+   "a_pie": {
+    "posicion": [
+     909.2,
+     77.56,
+     201.2
+    ],
+    "giroY": -2.946
+   }
+  },
+  {
+   "id": "convento",
+   "nombre": "Convento de El Palancar",
+   "tipo": "monumento",
+   "texto": "Convento franciscano fundado en 1557 por San Pedro de Alcántara. Los vecinos lo llaman «el conventito» y suele citarse como el convento más pequeño del mundo.",
+   "nodo": "Convento_El_Palancar",
+   "marcador": [
+    965.82,
+    118.0,
+    517.66
+   ],
+   "vuelo": {
+    "camara": [
+     907.36,
+     158.59,
+     477.03
+    ],
+    "objetivo": [
+     965.82,
+     106.87,
+     517.66
+    ]
+   },
+   "a_pie": {
+    "posicion": [
+     925.0,
+     100.99,
+     482.0
+    ],
+    "giroY": -2.289
+   }
+  }
+ ]
+}

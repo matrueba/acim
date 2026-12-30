@@ -1,0 +1,36 @@
+.home {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  min-height: 100svh;
+  padding: 6rem 1.5rem 4rem;
+  text-align: center;
+  /* The veil keeps the text readable over the sky and the white walls. */
+  background:
+    linear-gradient(rgb(23 18 47 / 0.62), rgb(23 18 47 / 0.5) 45%, rgb(23 18 47 / 0.78)),
+    url('./village.webp') 52% 35% / cover var(--night);
+}
+
+.home h1 {
+  font-size: clamp(3.5rem, 12vw, 8.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+}
+
+.home p {
+  max-width: 34ch;
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+  line-height: 1.35;
+  text-wrap: balance;
+  color: var(--light);
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: clamp(2rem, 5vw, 3.25rem);
+  font-size: 1.25rem;
+}

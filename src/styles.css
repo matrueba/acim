@@ -1,0 +1,335 @@
+/*
+ * A violet night in the background. Anything clickable is a light pill; the main
+ * action and whatever is selected, a violet one.
+ */
+:root {
+  --night: #17122f;
+  --veil: rgb(23 18 47 / 0.8);
+  --light: #f3f0fc;
+  --muted: #c0bad6;
+  --ink: #292a35;
+  --violet: #6942e4;
+  --accent: #a78dff;
+  --pill-light: linear-gradient(#cbc8d8, #ece9fa);
+  --pill-violet: linear-gradient(#7d5de1, #6942e4);
+  --shadow: 0 2px 14px rgb(12 8 32 / 0.35);
+
+  --heading: 'Ibarra Real Nova Variable', Georgia, serif;
+  --body: 'Alegreya Sans', system-ui, sans-serif;
+
+  color-scheme: dark;
+  font: 500 1.125rem/1.45 var(--body);
+  /* In Spanish text, Alegreya joins Roman numerals with bars ("siglo XVI"). */
+  font-variant-ligatures: no-common-ligatures;
+  color: var(--light);
+  background: var(--night);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--heading);
+  font-weight: 600;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0.75em 1.7em 0.8em;
+  border: 0;
+  border-radius: 99px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--pill-violet);
+  box-shadow: var(--shadow);
+  transition: filter 0.15s, translate 0.15s;
+}
+
+.button-light {
+  color: var(--ink);
+  background: var(--pill-light);
+}
+
+.button:hover {
+  filter: brightness(1.12);
+}
+
+.button-light:hover {
+  filter: brightness(1.07);
+}
+
+.button:active {
+  translate: 0 1px;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Keys */
+
+.key-hints {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  text-align: center;
+}
+
+.key-hints dt {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.25em;
+}
+
+.key-hints dt span {
+  padding-inline: 0.2em;
+  color: var(--muted);
+}
+
+.key-hints dd {
+  margin-top: 0.3em;
+  color: var(--muted);
+}
+
+kbd {
+  min-width: 1.85em;
+  padding: 0.15em 0.5em;
+  border: 1px solid rgb(192 186 214 / 0.55);
+  border-bottom-width: 3px;
+  border-radius: 0.4em;
+  font: inherit;
+  font-weight: 700;
+  color: var(--light);
+}
+
+/* The body font has no arrows, and the system ones look small. */
+kbd[data-arrow] {
+  padding-inline: 0.3em;
+  font: 700 1.05em/1.3 system-ui, sans-serif;
+}
+
+/* Menu */
+
+.menu {
+  position: fixed;
+  z-index: 30;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0.75rem;
+}
+
+.menu nav {
+  display: flex;
+}
+
+.menu a {
+  padding: 0.65rem 1.1rem 0.5rem;
+  border-bottom: 3px solid transparent;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.menu a:hover,
+.menu a[aria-current='page'] {
+  color: var(--light);
+}
+
+.menu a[aria-current='page'] {
+  border-bottom-color: var(--accent);
+}
+
+.back {
+  position: fixed;
+  z-index: 30;
+  top: 1rem;
+  left: 1rem;
+  padding-inline: 1.1em 1.4em;
+  transition: opacity 0.25s, visibility 0.25s, filter 0.15s, translate 0.15s;
+}
+
+/* While reading a story, the way out is its own button. */
+.back[data-hidden],
+body:has(.story[open]) .back {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* The 3D stage and what goes on top of it */
+
+.stage {
+  position: fixed;
+  inset: 0;
+}
+
+.over-stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.over-stage :is(a, button, summary, ul, dialog) {
+  pointer-events: auto;
+}
+
+.over-place .stage {
+  cursor: pointer;
+}
+
+.loading {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 0.9rem;
+  text-align: center;
+  background: var(--night);
+  transition: opacity 0.6s, visibility 0.6s;
+}
+
+.loading[data-done] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* The text goes at once; only the background fades. */
+.loading[data-done] > * {
+  opacity: 0;
+}
+
+.loading progress {
+  appearance: none;
+  width: min(18rem, 70vw);
+  height: 4px;
+  border: 0;
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgb(243 240 252 / 0.18);
+}
+
+.loading progress::-webkit-progress-bar {
+  background: none;
+}
+
+.loading progress::-webkit-progress-value {
+  background: var(--accent);
+  transition: inline-size 0.2s;
+}
+
+.loading progress::-moz-progress-bar {
+  background: var(--accent);
+}
+
+.credits {
+  position: absolute;
+  z-index: 10;
+  right: 0;
+  bottom: 0;
+  padding: 0.2rem 0.6rem;
+  border-top-left-radius: 8px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  background: var(--veil);
+}
+
+/* Full-screen notices */
+
+.notice {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  min-height: 100svh;
+  padding: 6rem 1.5rem 3rem;
+  text-align: center;
+}
+
+.notice h1 {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+}
+
+.notice p {
+  max-width: 34ch;
+  color: var(--muted);
+}
+
+@media (max-width: 30rem) {
+  .menu a {
+    padding-inline: 0.7rem;
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
