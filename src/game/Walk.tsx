@@ -3,11 +3,10 @@ import { CapsuleCollider, Physics, TrimeshCollider, useRapier, type RapierCollid
 import { useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from 'react'
 import { MathUtils, PerspectiveCamera } from 'three'
 import { useStore } from '../store.ts'
-import { usePlaces, useSceneData } from '../world/data.ts'
+import { useInstances, usePlaces, useSceneData } from '../world/data.ts'
 import type { Focus } from '../world/focus.ts'
 import { listenToKeyboard, readMovement } from '../world/keyboard.ts'
 import { useModels } from '../world/models.ts'
-import { useScenery } from '../world/vegetation.ts'
 import { MinimapPainter } from './MinimapPainter.tsx'
 import { createSolid } from './solid.ts'
 import { Walker } from './walker.ts'
@@ -28,9 +27,9 @@ interface Props {
 
 export default function Walk(props: Props) {
   const { walk } = useSceneData()
-  const scenery = useScenery()
+  const instances = useInstances()
   const { collisions, props: models } = useModels()
-  const solid = useMemo(() => createSolid(collisions, models, scenery), [collisions, models, scenery])
+  const solid = useMemo(() => createSolid(collisions, models, instances), [collisions, models, instances])
   const capsule = useRef<RapierCollider>(null)
 
   return (

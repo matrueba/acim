@@ -5,16 +5,15 @@ import { GLTFLoader, type GLTFParser } from 'three/addons/loaders/GLTFLoader.js'
 import { useStore } from '../store.ts'
 import { worldUrl } from './data.ts'
 import { Heightmap } from './heightmap.ts'
-import { remodelPoolBar } from './poolBar.ts'
 
 /** The GLBs keep the names they are exported from Blender with. */
-const FILES = ['pueblo', 'camino', 'palancar', 'monumentos', 'fondo', 'modelos', 'colisiones'] as const
+const FILES = ['pueblo', 'camino', 'palancar', 'laguna', 'monumentos', 'fondo', 'modelos', 'colisiones'] as const
 
 /** All the GLBs at once, so that no section has to wait for another. */
 export function useModels() {
   const gltfs = useLoader(loader, FILES.map((file) => worldUrl(`${file}.glb`)))
-  const [village, road, palancar, landmarks, background, props, collisions] = gltfs.map((gltf) => gltf.scene)
-  return { village, road, palancar, landmarks, background, props, collisions }
+  const [village, road, palancar, lagoon, landmarks, background, props, collisions] = gltfs.map((gltf) => gltf.scene)
+  return { village, road, palancar, lagoon, landmarks, background, props, collisions }
 }
 
 const heightmaps = new WeakMap<Object3D, Heightmap>()
@@ -133,7 +132,6 @@ class ModelLoader extends GLTFLoader {
       url,
       (gltf) => {
         prepare(gltf.scene)
-        remodelPoolBar(gltf.scene)
         onLoad(gltf)
       },
       (event) => trackDownload(url, event),

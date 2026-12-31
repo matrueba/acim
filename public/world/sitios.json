@@ -383,6 +383,38 @@
     ],
     "giroY": -2.289
    }
+  },
+  {
+   "id": "laguna",
+   "nombre": "Laguna de San Juan",
+   "tipo": "espacio",
+   "texto": "Laguna al oeste del pueblo, cerca del mirador Banco El Lagal, entre olivos y encinas.",
+   "nodo": null,
+   "marcador": [
+    -367.43,
+    28.56,
+    -4.26
+   ],
+   "vuelo": {
+    "camara": [
+     -318.21,
+     70.41,
+     34.86
+    ],
+    "objetivo": [
+     -367.43,
+     24.56,
+     -4.26
+    ]
+   },
+   "a_pie": {
+    "posicion": [
+     -339.0,
+     26.63,
+     9.0
+    ],
+    "giroY": 1.134
+   }
   }
  ]
 }

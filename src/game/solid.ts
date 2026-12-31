@@ -1,6 +1,5 @@
 import { Box3, BoxGeometry, CylinderGeometry, Matrix4, Mesh, Quaternion, Vector3, type Object3D } from 'three'
 import { INSTANCE_SIZE, type Instances } from '../world/data.ts'
-import { pavilion } from '../world/pavilion.ts'
 
 /**
  * Trees, rocks, tables and chairs are not in colisiones.glb: they are placed from
@@ -11,7 +10,7 @@ const DEFAULT_TRUNK_RADIUS = 0.25
 const TRUNK_HEIGHT = 2.5
 /** Part of the trunk that goes underground, so that it does not show on slopes. */
 const TRUNK_BURIED = 0.5
-const SOLID_FURNITURE = ['mesa', 'silla_a', 'silla_b']
+const SOLID_FURNITURE = ['mesa', 'silla_a', 'silla_b', 'mesa_metal', 'silla_metal']
 
 export type Solid = [vertices: Float32Array, indices: Uint32Array]
 
@@ -23,7 +22,6 @@ export function createSolid(collisions: Object3D, props: Object3D, instances: In
   const builder = new MeshBuilder()
 
   builder.add(collisions, new Matrix4())
-  builder.add(pavilion, new Matrix4())
 
   for (const [species, copies] of Object.entries(instances.trees)) {
     const radius = TRUNK_RADIUS[species] ?? DEFAULT_TRUNK_RADIUS

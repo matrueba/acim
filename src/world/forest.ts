@@ -27,7 +27,7 @@ interface Species {
   levels: Level[]
 }
 
-/** Trees, bushes, grass, rocks and furniture: some 15,000 copies of 30 models. */
+/** Trees, bushes, grass, rocks and furniture: thousands of copies of a few dozen models. */
 export class Forest {
   readonly group = new Group()
   private readonly species: Species[] = []
