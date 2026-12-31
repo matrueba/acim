@@ -6,9 +6,8 @@ import type { Plan } from './plan.ts'
 export const RADIUS = 65
 
 /** As in styles.css. */
-const NIGHT = '#17122f'
-const VIOLET = '#6942e4'
-const LIGHT = '#f3f0fc'
+const INK = '#14262e'
+const LIGHT = '#fff'
 
 /** The canvas is in Game.tsx, and MinimapPainter draws on it from inside the scene. */
 export const minimap: { canvas: HTMLCanvasElement | null } = { canvas: null }
@@ -27,7 +26,7 @@ export function paintMinimap(canvas: HTMLCanvasElement, plan: Plan, places: Plac
   context.translate(-x, -z)
   context.drawImage(plan.image, plan.x, plan.z, plan.width, plan.depth)
 
-  context.fillStyle = VIOLET
+  context.fillStyle = INK
   context.strokeStyle = LIGHT
   context.lineWidth = 1.3
   for (const { marker } of places) {
@@ -41,17 +40,17 @@ export function paintMinimap(canvas: HTMLCanvasElement, plan: Plan, places: Plac
   context.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, middle, middle)
   const rim = canvas.clientWidth / 2 - 13
 
-  context.fillStyle = NIGHT
+  context.fillStyle = INK
   context.beginPath()
   context.arc(Math.sin(heading) * rim, -Math.cos(heading) * rim, 9, 0, Math.PI * 2)
   context.fill()
   context.fillStyle = LIGHT
-  context.font = '700 13px "Alegreya Sans", sans-serif'
+  context.font = '600 11px "Inter Variable", sans-serif'
   context.textAlign = 'center'
   context.textBaseline = 'middle'
   context.fillText('N', Math.sin(heading) * rim, 1 - Math.cos(heading) * rim)
 
-  context.strokeStyle = NIGHT
+  context.strokeStyle = INK
   context.lineWidth = 2
   context.lineJoin = 'round'
   context.beginPath()

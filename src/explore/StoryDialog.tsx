@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
+import { Spark } from '../components/Spark.tsx'
 import { useHasMouse } from '../components/useHasMouse.ts'
 import { useStore } from '../store.ts'
 import type { Place } from '../world/data.ts'
@@ -60,8 +61,9 @@ export function StoryDialog({ place, onExit }: Props) {
               ))}
             </dl>
             {hasMouse && (
-              <Link className="button" to={`/vive?sitio=${last.id}`}>
+              <Link className="button button-dark" to={`/vive?sitio=${last.id}`}>
                 Verlo a pie
+                <Spark />
               </Link>
             )}
           </aside>
@@ -78,7 +80,7 @@ export function StoryDialog({ place, onExit }: Props) {
           </article>
         </div>
       )}
-      <button type="button" className="button button-light story-exit" onClick={onExit}>
+      <button type="button" className="button story-exit" onClick={onExit}>
         <svg className="icon" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
         </svg>

@@ -3,45 +3,46 @@
   inset: 0;
   display: grid;
   grid-template-columns: minmax(0, 46rem);
-  place-content: safe center;
+  place-content: safe end center;
   justify-items: center;
-  padding: 4.5rem 1.5rem 3rem;
+  padding: 4.5rem 1.5rem clamp(2rem, 8svh, 5rem);
   overflow-y: auto;
   text-align: center;
   pointer-events: auto;
-  background: rgb(23 18 47 / 0.72);
+  background: linear-gradient(rgb(12 10 8 / 0.12) 20%, rgb(12 10 8 / 0.62) 58%, rgb(12 10 8 / 0.82));
 }
 
 .pause h1 {
-  font-size: clamp(2.75rem, 8vw, 5rem);
+  font-size: clamp(4rem, 10vw, 11rem);
+  line-height: 0.92;
+  white-space: nowrap;
 }
 
 .pause .key-hints {
   gap: 1.25rem 2.25rem;
   margin-block: 2.25rem;
-}
-
-.pause > .button {
-  font-size: 1.2rem;
+  font-size: 0.875rem;
 }
 
 .pause-notice {
   min-height: 1.5em;
   margin-top: 1rem;
-  color: var(--accent);
+  font-size: 0.9375rem;
 }
 
 /* Once started, the menu goes in the middle and everything else around it. */
 .pause[data-started] {
   grid-template-columns: repeat(2, minmax(0, 23rem));
+  place-content: safe center;
   align-items: center;
   row-gap: 1rem;
   padding-block: 1.25rem 0.75rem;
+  background: rgb(12 10 8 / 0.62);
 }
 
 .pause[data-started] h1 {
   justify-self: start;
-  font-size: 3.25rem;
+  font-size: 3.5rem;
 }
 
 .pause[data-started] > .button {
@@ -70,7 +71,7 @@
 .game-menu {
   width: 100%;
   border-radius: 1.25rem;
-  background: rgb(23 18 47 / 0.75);
+  background: var(--veil);
   animation: unfold 0.25s ease-out;
 }
 
@@ -84,16 +85,16 @@
 .game-menu-tabs {
   display: flex;
   justify-content: center;
-  border-bottom: 1px solid rgb(192 186 214 / 0.25);
+  border-bottom: 1px solid rgb(255 255 255 / 0.16);
 }
 
 .game-menu-tabs button {
   margin-bottom: -1px;
   padding: 0.8rem 1.4rem 0.6rem;
   border: 0;
-  border-bottom: 3px solid transparent;
-  font-size: 1.1rem;
-  font-weight: 700;
+  border-bottom: 2px solid transparent;
+  font-size: 0.9375rem;
+  font-weight: 600;
   color: var(--muted);
   background: none;
 }
@@ -104,34 +105,39 @@
 }
 
 .game-menu-tabs [aria-selected='true'] {
-  border-bottom-color: var(--accent);
+  border-bottom-color: #fff;
 }
 
 .game-menu [role='tabpanel'] {
   padding: 1rem 1.25rem 1.25rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
 .destinations {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(10.25rem, 1fr));
   gap: 0.5rem;
   margin-top: 0.9rem;
 }
 
 .destinations button {
   width: 100%;
-  padding: 0.5rem 0.75rem 0.55rem;
+  padding: 0.65rem 0.4rem;
   border: 0;
   border-radius: 99px;
-  font-weight: 700;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
   color: var(--light);
-  background: rgb(243 240 252 / 0.1);
-  transition: background 0.15s;
+  background: rgb(255 255 255 / 0.13);
+  transition: background 0.15s, color 0.15s;
 }
 
 .destinations button:hover {
-  background: var(--violet);
+  color: var(--ink);
+  background: #fff;
 }
 
 /* Minimap */

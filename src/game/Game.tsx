@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router'
 import { Credits } from '../components/Credits.tsx'
 import { KeyHints, type Hint } from '../components/KeyHints.tsx'
 import { LoadingScreen } from '../components/LoadingScreen.tsx'
+import { Spark } from '../components/Spark.tsx'
 import { useHasMouse } from '../components/useHasMouse.ts'
 import { useStore } from '../store.ts'
 import { GameMenu } from './GameMenu.tsx'
@@ -90,6 +91,7 @@ function Play() {
           <KeyHints hints={HINTS} />
           <button type="button" className="button" onClick={play}>
             {started ? 'Seguir' : 'Empezar'}
+            <Spark />
           </button>
           {started && <GameMenu onTravel={travel} />}
           <p className="pause-notice" role="status">
@@ -109,6 +111,7 @@ function ComputerOnly() {
       <p>Hacen falta teclado y ratón. Desde aquí puedes recorrer el pueblo a vista de pájaro.</p>
       <Link className="button" to="/recorre">
         Recorre el pueblo
+        <Spark />
       </Link>
     </main>
   )

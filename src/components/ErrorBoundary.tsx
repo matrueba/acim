@@ -1,4 +1,5 @@
 import { Component, type ReactNode } from 'react'
+import { Spark } from './Spark.tsx'
 
 interface Props {
   children: ReactNode
@@ -26,6 +27,7 @@ export function LoadFailure() {
       <p>Puede ser la conexión, o que el navegador no tenga activada la aceleración gráfica.</p>
       <button type="button" className="button" onClick={() => location.reload()}>
         Volver a intentarlo
+        <Spark />
       </button>
     </div>
   )

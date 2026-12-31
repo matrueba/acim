@@ -13,7 +13,7 @@ export function BackButton() {
   }
 
   return (
-    <button type="button" className="button button-light back" data-hidden={playing || undefined} onClick={goBack}>
+    <button type="button" className="button back" data-hidden={playing || undefined} onClick={goBack}>
       <svg className="icon" viewBox="0 0 16 16" aria-hidden="true">
         <path d="M7.5 3l-5 5 5 5M3 8h10.5" />
       </svg>

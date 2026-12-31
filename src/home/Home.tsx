@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { Spark } from '../components/Spark.tsx'
 import './home.css'
 
 export function Home() {
@@ -9,9 +10,11 @@ export function Home() {
       <div className="home-actions">
         <Link className="button" to="/recorre">
           Recorre el pueblo
+          <Spark />
         </Link>
-        <Link className="button button-light" to="/vive">
+        <Link className="button" to="/vive">
           Vive Pedroso
+          <Spark />
         </Link>
       </div>
     </main>

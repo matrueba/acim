@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { Credits } from '../components/Credits.tsx'
 import { KeyHints, type Hint } from '../components/KeyHints.tsx'
 import { LoadingScreen } from '../components/LoadingScreen.tsx'
+import { Spark } from '../components/Spark.tsx'
 import { useHasMouse } from '../components/useHasMouse.ts'
 import { useStore } from '../store.ts'
 import { usePlaces, type Place } from '../world/data.ts'
@@ -127,7 +128,7 @@ function PlaceList({ places, placeId, onSelect }: Props & { places: Place[] }) {
 
   return (
     <details ref={panel} className="places">
-      <summary className="button button-light">
+      <summary className="button">
         Lugares
         <svg className="icon" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M3.5 6 8 10.5 12.5 6" />
@@ -155,8 +156,9 @@ function PlaceCard({ place, onClose }: { place: Place; onClose: () => void }) {
       <h2 id="place-title">{place.name}</h2>
       <p>{place.text}</p>
       {hasMouse && (
-        <Link className="button" to={`/vive?sitio=${place.id}`}>
+        <Link className="button button-dark" to={`/vive?sitio=${place.id}`}>
           Verlo a pie
+          <Spark />
         </Link>
       )}
       <button type="button" className="place-card-close" aria-label="Cerrar" onClick={onClose}>
